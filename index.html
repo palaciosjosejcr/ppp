@@ -1,0 +1,26 @@
+function updateThermometer(value) {
+    const thermoFill = document.getElementById("thermoFill");
+    const thermoValue = document.getElementById("thermoValue");
+
+    // Actualizar número
+    thermoValue.textContent = value.toFixed(1) + " °C";
+
+    // Convertir valor a porcentaje (0°C = 0% , 50°C = 100%)
+    let percentage = (value / 50) * 100;
+    if (percentage < 0) percentage = 0;
+    if (percentage > 100) percentage = 100;
+
+    // Actualizar altura del relleno
+    thermoFill.style.height = percentage + "%";
+
+    // Cambiar color según temperatura
+    if (value < 15) {
+        thermoFill.style.backgroundColor = "#3b82f6";   // Azul
+    } else if (value < 25) {
+        thermoFill.style.backgroundColor = "#22c55e";   // Verde
+    } else if (value < 32) {
+        thermoFill.style.backgroundColor = "#facc15";   // Amarillo
+    } else {
+        thermoFill.style.backgroundColor = "#ef4444";   // Rojo
+    }
+}
